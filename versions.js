@@ -1,0 +1,4 @@
+// Historique des versions, la plus récente en premier. Écrit par outils/publier.py : ne pas modifier à la main.
+window.VERSIONS = [
+{ v: '1.0.0', d: '22 décembre 2026', n: ['54 leçons, 16 simulateurs et deux études de cas corrigées.', 'Préparation à l’entretien : 51 questions et une simulation.', 'L’appli s’installe sur iPhone, iPad, PC, Mac et Android, et marche sans connexion.', 'Mises à jour en un geste, avec la liste des nouveautés.', 'Sauvegarde à passer d’un appareil à l’autre.'] },
+];

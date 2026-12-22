@@ -1,0 +1,6 @@
+# Dossier privé et sauvegardes : jamais dans ce dépôt public
+perso.js
+*dossier*.json
+sauvegarde*.json
+__pycache__/
+.DS_Store
