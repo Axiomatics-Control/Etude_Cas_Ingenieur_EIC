@@ -7,7 +7,7 @@
   - versions.js  : numéro affiché et historique
   - version.json : version annoncée aux applis installées, avec les nouveautés
   - sw.js        : nom du cache et liste des fichiers gardés hors ligne
-Puis contrôle le dépôt : fichiers présents, syntaxe, aucune donnée personnelle.
+Puis contrôle le dépôt : fichiers présents, syntaxe, aucune donnée personnelle, aucune clé.
 """
 import datetime, json, pathlib, re, shutil, subprocess, sys
 
@@ -42,6 +42,8 @@ def verifier():
         if '.git' in p.parts or not p.is_file(): continue
         if p.name == 'perso.js' or (p.suffix == '.json' and p.name != 'version.json'): err.append(f'{p.name} : dossier privé ou sauvegarde, à retirer du dépôt')
         if p.suffix in ('.js', '.html', '.json') and re.search(r'window\.(PERSO|CIBLE)\s*=[^=]|[\w.]+@[\w-]+\.\w+|0[67](?: ?\d\d){4}\b', p.read_text(encoding='utf8')): err.append(f'{p.name} : semble contenir une donnée personnelle')
+    for p in R.rglob('*'):
+        if '.git' not in p.parts and p.is_file() and p.suffix in ('.js', '.html', '.json', '.md', '.css', '.py') and re.search(r'sk-ant-[\w-]{20,}|gh[a-z]_\w{30,}|github_pat_\w{20,}', p.read_text(encoding='utf8')): err.append(f'{p.name} : contient une clé ou un jeton. Retire-le, puis révoque-le')
     if shutil.which('node'):
         for p in R.glob('*.js'):
             r = subprocess.run(['node', '--check', str(p)], capture_output=True, text=True)

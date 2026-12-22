@@ -8,7 +8,7 @@ Application pour se former au métier d’ingénieur électricité, instrumentat
 - 16 simulateurs : câbles, sélectivité, relevage, boucle 4-20 mA, régulation…
 - Deux études de cas corrigées : phase d’exécution (Trois-Rives) et phase d’offre (Belcourt)
 - Calculs illimités, examen blanc, cartes mémoire, lexique français-anglais
-- 51 questions d’entretien et une simulation
+- 51 questions d’entretien, et des simulations avec Claude ou avec un recruteur intégré qui marche sans connexion
 
 Les deux stations sont fictives. Les calculs suivent des méthodes simplifiées, pour apprendre : ils ne remplacent ni un logiciel de calcul, ni les normes en vigueur.
 
@@ -27,9 +27,18 @@ L’application marche ensuite sans connexion.
 
 L’application vérifie s’il existe une nouvelle version à l’ouverture, au retour au premier plan et toutes les 30 minutes. Un bandeau présente les nouveautés ; « Mettre à jour » installe la version et recharge la page. La progression est conservée. L’historique se trouve en touchant le numéro de version, en haut à droite.
 
+## Claude dans l’application
+
+Claude joue le recruteur, corrige les réponses et réexplique les leçons. Il faut une clé de [Claude Console](https://platform.claude.com/), à coller une fois dans « Claude et mes appareils ». L’usage est facturé par Anthropic sur ce compte. La clé reste dans le navigateur ; elle n’est jamais dans ce dépôt.
+
 ## Données
 
-La progression reste sur l’appareil, rien n’est envoyé. La page « Sauvegarde et dossier privé » permet de la passer d’un appareil à l’autre avec un fichier.
+La progression reste sur l’appareil. Deux façons de la retrouver ailleurs :
+
+- **Partage automatique** : un jeton GitHub limité aux gists relie les appareils. La sauvegarde est chiffrée avec ce jeton avant d’être envoyée dans un gist secret.
+- **Par fichier** : page « Sauvegarde et dossier privé ».
+
+Avec Claude activé, les réponses à corriger sont envoyées à Anthropic.
 
 ## Publier une nouvelle version
 
@@ -46,6 +55,7 @@ GitHub Pages met le site à jour en une à deux minutes. Sans l’étape 2, les 
 | `sims.js`, `figures.js`, `scene.js` | Simulateurs et schémas |
 | `memo.js`, `entretien.js` | Lexique, cartes, livrables, questions d’entretien |
 | `moteur.js`, `app.js`, `app.css` | Fonctionnement et apparence |
+| `services.js`, `recruteur.js` | Claude, voix, dictée, partage entre appareils ; recruteur intégré |
 | `maj.js`, `sw.js`, `versions.js`, `version.json` | Mises à jour et mode hors ligne |
 
 Polices Barlow et Barlow Semi Condensed, licence SIL OFL 1.1 (`fonts/OFL.txt`).

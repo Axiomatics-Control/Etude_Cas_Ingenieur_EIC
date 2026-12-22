@@ -1,7 +1,11 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "date": "22 décembre 2026",
   "notes": [
-    "La page Mises à jour dit si l’appli est prête à marcher sans connexion."
+    "Claude joue le recruteur directement dans l’appli : il te questionne, te relance et te note.",
+    "Claude corrige tes réponses, réexplique les leçons et écrit tes récits de projet.",
+    "Un recruteur intégré marche aussi sans clé et sans connexion.",
+    "Dictée : réponds à la voix.",
+    "Relie tes appareils : progression, dossier privé et clé Claude se retrouvent partout, chiffrés."
   ]
 }

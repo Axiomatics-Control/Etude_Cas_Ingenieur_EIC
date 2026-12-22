@@ -39,26 +39,13 @@ function lire(txt) {
   }
   M.forEach(m => m.l.forEach(l => l.e.forEach(e => { e.x = e.x.join('\n').trim(); }))); return M;
 }
-// Mémoire : dictionnaire clé -> [valeur, heure]. Enregistré ici et, si possible, dans le compte.
+// Mémoire : dictionnaire clé -> [valeur, heure]. Enregistré ici, puis partagé avec les autres appareils reliés (services.js).
 const Mem = {
-  d: {}, cb: [], pret: false, etat: 'local',
+  d: {}, cb: [],
   init() { try { this.d = JSON.parse(localStorage.getItem('eic-memoire') || '{}'); } catch { } },
   get(k, def) { return k in this.d ? this.d[k][0] : def; },
-  set(k, v) { this.d[k] = [v, Date.now()]; this.local(); clearTimeout(this.tm); this.tm = setTimeout(() => this.pousse(), 1800); },
+  set(k, v) { this.d[k] = [v, Date.now()]; this.local(); if (k != 't:sim') Partage.plusTard(); },
   keys(p) { return Object.keys(this.d).filter(k => k.startsWith(p) && this.d[k][0] != null); },
   local() { try { localStorage.setItem('eic-memoire', JSON.stringify(this.d)); } catch { } },
-  fusion(o) { let n = 0; for (const k in o) if (!this.d[k] || o[k][1] > this.d[k][1]) { this.d[k] = o[k]; n++; } if (n) this.local(); return n; },
-  async compte() {
-    try {
-      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return; const id = await user.id(); if (!id) return;
-      this.doc = ['progres', 'textes'].map(n => db.doc(`data/users/${id}/${n}`));
-      for (const r of this.doc) r.onSnapshot(s => { if (s.exists) { try { if (this.fusion(JSON.parse(s.data().j))) this.cb.forEach(f => f()); } catch { } } if (!s.metadata?.fromCache) { r.vu = 1; this.vus = (this.vus || 0) | (r === this.doc[0] ? 1 : 2); if (this.vus == 3 && !this.pret) { this.pret = true; this.etat = 'compte'; this.pousse(); this.cb.forEach(f => f()); } } }, () => { });
-    } catch { }
-  },
-  async pousse() {
-    if (!this.pret) return; if (this.occ) { this.encore = 1; return; } this.occ = 1;
-    const tx = k => /^(t|e|p):/.test(k), P = [{}, {}]; for (const k in this.d) P[+tx(k)][k] = this.d[k];
-    for (const i of [0, 1]) { const j = JSON.stringify(P[i]); if (j != this['j' + i] && j != '{}') { try { await this.doc[i].set({ j }); this['j' + i] = j; this.etat = 'compte'; } catch { this.etat = 'erreur'; } } }
-    this.occ = 0; if (this.encore) { this.encore = 0; this.pousse(); }
-  }
+  fusion(o) { let n = 0; for (const k in o) if (!this.d[k] || o[k][1] > this.d[k][1]) { this.d[k] = o[k]; n++; } if (n) this.local(); return n; }
 };
