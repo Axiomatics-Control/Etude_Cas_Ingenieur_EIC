@@ -1,6 +1,6 @@
 // Service worker : garde l'appli hors ligne et prépare les mises à jour en arrière-plan.
 // VERSION et FICHIERS sont écrits par outils/publier.py : ne pas les modifier à la main.
-const VERSION = 'eic-2.0.0';
+const VERSION = 'eic-2.0.1';
 const FICHIERS = ["./", "index.html", "manifest.webmanifest", "app.css", "app.js", "belcourt.js", "cas.js", "cours1.js", "cours2.js", "cours3.js", "entretien.js", "figures.js", "maj.js", "memo.js", "moteur.js", "parcours.js", "polices.css", "recruteur.js", "reponses.js", "services.js", "sims.js", "versions.js", "fonts/barlow-400.woff2", "fonts/barlow-500.woff2", "fonts/barlow-600.woff2", "fonts/barlow-semi-condensed-500.woff2", "fonts/barlow-semi-condensed-600.woff2", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION)

@@ -13,7 +13,7 @@ un bandeau montre les nouveautés. « Mettre à jour » active le nouveau servic
   const TXT = { cherche: 'Recherche en cours…', jour: 'Tu as la dernière version.', dispo: 'Une nouvelle version est prête.', hors: 'Pas de connexion. L’appli marche quand même ; elle vérifiera plus tard.' };
   const LOC = { attente: 'Enregistrement de l’appli sur cet appareil…', ok: 'Prête à marcher sans connexion.', non: 'Ce navigateur ne garde pas l’appli hors connexion. Ouvre-la dans Safari, Chrome ou Edge.' };
   const peint = () => { const l = document.getElementById('maj-local'); if (l) l.textContent = LOC[local]; const e = document.getElementById('maj-etat'); if (e) { e.textContent = TXT[etat] || ''; document.getElementById('maj-go').hidden = etat != 'dispo'; document.getElementById('maj-inst').hidden = installee(); } puce.classList.toggle('neuf', etat == 'dispo'); };
-  const montre = (titre, sous, notes, boutons) => { boite.innerHTML = `<h2>${titre}</h2><p>${esc(sous)}</p><ul>${notes.slice(0, 5).map(n => `<li>${esc(n)}</li>`).join('')}</ul><div class="rangee">${boutons}</div>`; boite.hidden = false; };
+  const montre = (titre, sous, notes, boutons) => { boite.innerHTML = `<h2>${titre}</h2><p>${esc(sous)}</p><ul>${notes.slice(0, 7).map(n => `<li>${esc(n)}</li>`).join('')}</ul><div class="rangee">${boutons}</div>`; boite.hidden = false; };
   const bandeau = force => { let tard; try { tard = sessionStorage.getItem('eic-plus-tard'); } catch { } if (tard == dist.version && !force) return; montre('Mise à jour disponible', `Version ${dist.version}, ${dist.date}`, dist.notes || [], '<button type="button" class="btn act" data-maj="go">Mettre à jour</button><button type="button" class="btn sec" data-maj="tard">Plus tard</button>'); };
   async function verifie() {
     dernier = Date.now(); etat = 'cherche'; peint();
@@ -38,7 +38,7 @@ un bandeau montre les nouveautés. « Mettre à jour » active le nouveau servic
   });
   window.MAJ = {
     page(v) {
-      v.innerHTML = `<div class="lect"><a href="#accueil">Station</a><h1 style="margin:10px 0">Mises à jour</h1><p class="gros">Version ${APP.v}</p><p id="maj-etat" role="status"></p><div class="rangee"><button type="button" class="btn act" id="maj-go" data-maj="go" hidden>Mettre à jour</button><button type="button" class="btn sec" data-maj="cherche">Rechercher une mise à jour</button></div><p id="maj-local" role="status"></p><p class="petit">L’appli vérifie toute seule à chaque ouverture. Ta progression et ton dossier privé sont conservés.</p>
+      v.innerHTML = `<div class="lect"><a href="#outils">Boîte à outils</a><h1 style="margin:10px 0">Mises à jour</h1><p class="gros">Version ${APP.v}</p><p id="maj-etat" role="status"></p><div class="rangee"><button type="button" class="btn act" id="maj-go" data-maj="go" hidden>Mettre à jour</button><button type="button" class="btn sec" data-maj="cherche">Rechercher une mise à jour</button></div><p id="maj-local" role="status"></p><p class="petit">L’appli vérifie toute seule à chaque ouverture. Ta progression et ton dossier privé sont conservés.</p>
       <h2>Installer l’application</h2><p>${installee() ? 'Tu utilises l’application installée.' : 'Une fois installée, elle s’ouvre comme une vraie appli et marche sans connexion.'}</p><div class="rangee" id="maj-inst"><button type="button" class="btn" data-maj="installe">Installer sur cet appareil</button><button type="button" class="btn sec" data-maj="copie">Copier l’adresse</button></div><p id="maj-aide" role="status"></p><p><a href="#sauvegarde">Sauvegarde et dossier privé</a></p>
       <h2>Historique</h2>${VERSIONS.map(x => `<h4>Version ${x.v}, ${esc(x.d)}</h4><ul>${x.n.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`).join('')}</div>`; peint(); if (Date.now() - dernier > 6e4) verifie();
     }
@@ -49,5 +49,5 @@ un bandeau montre les nouveautés. « Mettre à jour » active le nouveau servic
   } else { local = 'non'; verifie(); }
   setTimeout(() => { if (local == 'attente') { local = 'non'; peint(); } }, 3e4);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - dernier > 3e5) verifie(); }); setInterval(verifie, 18e5);
-  addEventListener('load', () => { try { const vu = localStorage.getItem('eic-version'); if (vu && plus(APP.v, vu)) montre('Quoi de neuf', `Version ${APP.v}, ${APP.d}`, APP.n, '<button type="button" class="btn" data-maj="ok">Continuer</button>'); localStorage.setItem('eic-version', APP.v); } catch { } });
+  addEventListener('load', () => { try { const vu = localStorage.getItem('eic-version'); if (vu && plus(APP.v, vu)) { montre('Quoi de neuf', `Version ${APP.v}, ${APP.d}`, VERSIONS.filter(x => plus(x.v, vu)).flatMap(x => x.n), '<button type="button" class="btn" data-maj="ok">Continuer</button>'); addEventListener('hashchange', () => { if (boite.querySelector('[data-maj=ok]')) boite.hidden = true; }, { once: true }); } localStorage.setItem('eic-version', APP.v); } catch { } });
 }
