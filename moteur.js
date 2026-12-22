@@ -11,7 +11,7 @@ Format d'un cours :
   pour ne pas décaler ceux des questions déjà répondues.
 Texte : **gras**, listes « - » et « 1. », tableaux « | », formules « = ». */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fine = s => s.replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=(\d{3}(?!\d)|kVA|kW|kvar|kA|kV|MVA|mm|mA|mΩ|k€|A\b|V\b|m\b|s\b|h\b|Hz|Ω))/g, '$1\u00a0');
+const fine = s => s.replace(/(\p{L})-(t-)?(il|elle|on|tu|je|vous|nous|ils|elles|ce|moi|toi|le|la|les)(?!\p{L})/gu, (_, a, t, p) => `${a}\u2060-\u2060${t ? 't\u2060-\u2060' : ''}${p}`).replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=(\d{3}(?!\d)|kVA|kW|kvar|kA|kV|MVA|mm|mA|mΩ|k€|A\b|V\b|m\b|s\b|h\b|Hz|Ω))/g, '$1\u00a0');
 const inl = s => fine(esc(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function md(t) {
   const out = []; let l = null;

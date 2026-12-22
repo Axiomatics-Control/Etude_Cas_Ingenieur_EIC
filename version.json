@@ -1,11 +1,12 @@
 {
-  "version": "1.1.0",
+  "version": "2.0.0",
   "date": "22 décembre 2026",
   "notes": [
-    "Claude joue le recruteur directement dans l’appli : il te questionne, te relance et te note.",
-    "Claude corrige tes réponses, réexplique les leçons et écrit tes récits de projet.",
-    "Un recruteur intégré marche aussi sans clé et sans connexion.",
-    "Dictée : réponds à la voix.",
-    "Relie tes appareils : progression, dossier privé et clé Claude se retrouvent partout, chiffrés."
+    "L’appli est refaite autour d’un seul chemin : onze étapes, de l’offre à l’entretien.",
+    "Chaque étape a le même déroulé : comprendre, voir faire, faire toi-même, le dire en entretien, valider.",
+    "L’accueil montre une seule chose à faire : la prochaine.",
+    "Nouveau : des exemples résolus pas à pas, et une réponse modèle pour chacune des 51 questions d’entretien.",
+    "Simulateurs, études de cas, examen et lexique sont rangés dans la Boîte à outils.",
+    "Ta progression est gardée."
   ]
 }
