@@ -224,4 +224,5 @@ plan: { t: 'Placer le bâtiment électrique', d: 'Belcourt : choisis la zone, co
   });
 } }
 };
+window.SIMK = { f, q, reglages, cadre, verdict, svg };
 }

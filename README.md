@@ -4,15 +4,19 @@ Application pour se former au métier d’ingénieur électricité, instrumentat
 
 **Ouvrir l’application : https://axiomatics-control.github.io/Etude_Cas_Ingenieur_EIC/**
 
-Un seul chemin, de l’offre d’emploi à l’entretien :
+Un seul chemin, de l’annonce à l’entretien, pour deux postes au choix, ou les deux :
 
-1. **L’offre et toi** : ce que le poste demande, et ce que tu sais déjà.
-2. **Onze étapes**, dans l’ordre d’un vrai projet : le métier, le bilan de puissance, la haute tension, la protection des personnes, les câbles, les moteurs, la mesure, l’automatisme, les achats, les essais, puis ta candidature.
-3. **L’épreuve finale** : examen blanc, entretien complet, projets racontés.
+- **Poste projet** : l’affaire est gagnée. Études, consultations, suivi des fournisseurs, essais.
+- **Poste offre** : l’affaire est à gagner. Concevoir vite, chiffrer, évaluer les risques, écrire le mémoire technique.
+
+1. **L’annonce et toi** : quel poste, ce qu’il demande, et ce que tu sais déjà.
+2. **Le tronc commun**, sept étapes : le métier, le bilan de puissance, la haute tension, la protection des personnes, les câbles, les moteurs, l’automatisme.
+3. **Les étapes du poste** : trois pour le projet, six pour l’offre. Puis « Convaincre en entretien ».
+4. **L’épreuve finale** : examen blanc, entretien complet, projets racontés, et l’appel d’offres de Belcourt pour le poste offre.
 
 Chaque étape suit le même déroulé : comprendre, voir faire un exemple résolu, faire soi-même, le dire en entretien, valider.
 
-La boîte à outils garde le reste sous la main : 54 leçons, 16 simulateurs, deux études de cas corrigées, calculs illimités, cartes mémoire, lexique français-anglais, modèles de documents. Les 51 questions d’entretien ont chacune une réponse modèle, et l’entretien blanc se passe avec Claude ou avec un recruteur intégré qui marche sans connexion.
+La boîte à outils garde le reste sous la main : 71 leçons, 21 simulateurs, deux études de cas corrigées, calculs illimités, cartes mémoire, lexique français-anglais, modèles de documents. Les 67 questions d’entretien ont chacune une réponse modèle, et l’entretien blanc se passe avec Claude ou avec un recruteur intégré qui marche sans connexion.
 
 Les sites sont fictifs. Les calculs suivent des méthodes simplifiées, pour apprendre : ils ne remplacent ni un logiciel de calcul, ni les normes en vigueur.
 
@@ -47,18 +51,18 @@ Avec Claude activé, les réponses à corriger sont envoyées à Anthropic.
 ## Publier une nouvelle version
 
 1. Modifier les fichiers.
-2. `python3 outils/publier.py 2.1.0 "Première nouveauté." "Deuxième nouveauté."`
-3. `git add -A && git commit -m "Version 2.1.0" && git push`
+2. `python3 outils/publier.py 2.2.0 "Première nouveauté." "Deuxième nouveauté."`
+3. `git add -A && git commit -m "Version 2.2.0" && git push`
 
 GitHub Pages met le site à jour en une à deux minutes. Sans l’étape 2, les applications installées gardent l’ancienne version.
 
 | Fichier | Rôle |
 |---|---|
-| `parcours.js` | Les onze étapes, les exemples résolus, les questions de validation |
+| `parcours.js`, `parcours-offre.js` | Les étapes, les exemples résolus, les questions de validation |
 | `reponses.js` | Une réponse modèle par question d’entretien |
-| `cours1.js` à `cours3.js` | Leçons |
+| `cours1.js` à `cours4.js` | Leçons (la partie 4 est celle du poste offre) |
 | `cas.js`, `belcourt.js` | Études de cas |
-| `sims.js`, `figures.js` | Simulateurs et schémas |
+| `sims.js`, `sims-offre.js`, `figures.js` | Simulateurs et schémas |
 | `memo.js`, `entretien.js` | Lexique, cartes, livrables, questions d’entretien |
 | `moteur.js`, `app.js`, `app.css` | Fonctionnement et apparence |
 | `services.js`, `recruteur.js` | Claude, voix, dictée, partage entre appareils ; recruteur intégré |

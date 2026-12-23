@@ -98,7 +98,27 @@ Unité packagée|Package unit|Ensemble livré complet, avec son armoire et son a
 Valorisation énergétique|Waste-to-energy|Production d’énergie par combustion des déchets|Procédé
 Vanne|Valve|Organe qui ouvre, ferme ou règle un débit|Procédé
 Variateur|Variable speed drive (VSD)|Appareil qui règle la vitesse d’un moteur|Moteurs
-Visa|Document review status|Avis écrit donné sur un document de fournisseur|Projet`.trim().split('\n').map((l, i) => { const [f, e, d, t] = l.split('|'); return { id: 'x' + i, f, e, d, t }; });
+Visa|Document review status|Avis écrit donné sur un document de fournisseur|Projet
+Aléa de chiffrage|Estimating allowance|Somme qui couvre l’imprécision du métré|Offre
+Cadre de prix (DPGF)|Schedule of prices|Tableau de prix imposé par le client, à remplir ligne par ligne|Offre
+Chemin de croix|Scope split matrix|Tableau des limites de prestations : qui fait quoi|Offre
+Cotraitant|Joint contractor|Entreprise qui signe le marché avec les autres|Offre
+Coût global|Life-cycle cost|Achat, énergie et entretien sur toute la durée de vie|Offre
+Critère de choix|Award criterion|Ce que le client note, et avec quel poids|Offre
+Frais généraux|Overheads|Part des dépenses de l’entreprise mise dans chaque affaire|Offre
+Fourreau|Duct, conduit|Tube enterré dans lequel on tire un câble|Offre
+Chambre de tirage|Cable pit|Regard enterré pour tirer et raccorder les câbles|Offre
+Groupement|Joint venture, consortium|Entreprises qui répondent ensemble|Offre
+Local électrique|Electrical room|Pièce réservée aux tableaux, fermée et ventilée|Offre
+Mandataire|Lead contractor|Entreprise qui représente le groupement devant le client|Offre
+Marge|Margin|Ce que gagne l’entreprise si tout se passe comme prévu|Offre
+Mémoire technique|Technical proposal|Document qui convainc le client, noté selon des critères|Offre
+Métré|Quantity take-off|Quantités mesurées sur les plans|Offre
+Moins-disant|Lowest bidder|Candidat au prix le plus bas|Offre
+Provision pour risque|Contingency|Somme mise de côté pour un risque nommé|Offre
+Règlement de la consultation (RC)|Instructions to tenderers|Règles du jeu : date, pièces, notation|Offre
+Soutenance|Bid presentation|Oral de défense de l’offre devant le client|Offre
+Variante|Alternative proposal|Solution différente de celle demandée, si le règlement la permet|Offre`.trim().split('\n').map((l, i) => { const [f, e, d, t] = l.split('|'); return { id: 'x' + i, f, e, d, t }; });
 
 // Cartes « chiffres et réflexes » : question | réponse | thème
 window.CARTES = `
@@ -149,7 +169,21 @@ La norme du poste de livraison|NF C 13-100|Normes
 La norme de l’installation HTA privée|NF C 13-200|Normes
 La norme de l’installation BT|NF C 15-100, série d’août 2024|Normes
 La norme de l’équipement électrique des machines|NF EN 60204-1|Normes
-La norme des opérations et habilitations|NF C 18-510|Normes`.trim().split('\n').map((l, i) => { const [q, r, t] = l.split('|'); return { id: 'k' + i, q, r, t }; });
+La norme des opérations et habilitations|NF C 18-510|Normes
+Prix de vente à partir du coût et de la marge|(Coût + provision) ÷ (1 − frais − marge)|Offre
+Provision d’un risque|Probabilité × coût|Offre
+Note du prix, formule la plus courante|Points × prix le plus bas ÷ ton prix|Offre
+Débit d’air pour évacuer une chaleur|Watts ÷ (0,34 × écart de température)|Offre
+Première pièce à lire dans un appel d’offres|Le règlement de la consultation|Offre
+Les cinq verbes d’un chemin de croix|Étudier, fournir, poser, raccorder, essayer|Offre
+Trois tests d’une bonne question au client|Elle change le prix, elle n’est pas dans le dossier, elle ne dévoile pas ta solution|Offre
+Les quatre ennemis d’un local électrique|La chaleur, l’eau, le feu, l’air corrosif|Offre
+Passage minimal devant un tableau, et valeur confortable|0,70 m au moins, plutôt 1,20 m pour sortir un tiroir|Offre
+Place d’un câble dans son fourreau|Un tiers de la section au plus|Offre
+Différence entre aléa et provision|L’aléa couvre l’imprécision, la provision couvre un risque nommé|Offre
+Une remise de 5 % sur un prix à 7 % de marge|Elle emporte 71 % de la marge|Offre
+Que fait-on d’un risque rare mais énorme ?|On l’évite, on l’assure ou on le partage|Offre
+Quand s’arrête une étude en phase offre ?|Quand elle ne change plus le prix|Offre`.trim().split('\n').map((l, i) => { const [q, r, t] = l.split('|'); return { id: 'k' + i, q, r, t }; });
 
 // Livrables : anatomie de chaque document
 window.LIVRABLES = [
@@ -191,11 +225,31 @@ window.LIVRABLES = [
   ['Sauter une étape pour rattraper le retard', 'Essais non tracés', 'Exploitant absent']],
  ['doe', 'Dossier des ouvrages exécutés', 'Essais', 'Donner à l’exploitant une image fidèle de ce qui existe.', 'Plans annotés du chantier, réglages réels, programmes',
   ['Plans tels que construits', 'Note de calcul à jour', 'Réglages des protections relevés', 'Programmes sources et sauvegardes', 'Notices et certificats', 'Pièces de rechange', 'Procès-verbaux d’essais'],
-  ['Plans d’étude rebaptisés « as-built »', 'Mots de passe manquants', 'Réglages non relevés']]
+  ['Plans d’étude rebaptisés « as-built »', 'Mots de passe manquants', 'Réglages non relevés']],
+ ['croix', 'Chemin de croix, ou limites de prestations', 'Offre', 'Décider qui fait quoi avant de chiffrer.', 'Cahier des charges, liste des équipements, avis des autres lots',
+  ['Une ligne par tâche, une colonne par entreprise', 'Verbes séparés : étudier, fournir, poser, raccorder, essayer', 'Un seul responsable par case', 'Les tâches orphelines : terre, rebouchages, chantier', 'La signature de chaque entreprise'],
+  ['Deux croix sur la même ligne', 'Une ligne sans croix', 'Rempli après la remise du prix']],
+ ['locaux', 'Fiche de local électrique', 'Offre', 'Donner au génie civil une surface et des exigences stables.', 'Unifilaire, nombre de colonnes, chaleur dégagée, plan du site',
+  ['Surface, hauteur, niveau du plancher', 'Rangées, passages, évacuation, extension', 'Chaleur à évacuer, température maximale', 'Charges au sol et portes de manutention', 'Entrées de câbles, étanchéité, coupe-feu', 'Air : poussière, gaz corrosif'],
+  ['Passage oublié devant les tiroirs', 'Transformateur impossible à sortir', 'Local placé au-dessus des prétraitements']],
+ ['chiffrage', 'Estimation de prix du lot', 'Offre', 'Fixer un prix complet, et savoir le défendre.', 'Métré, consultations, base de prix, chemin de croix',
+  ['Matériel, câbles, réseaux enterrés', 'Pose, études, programmation, essais', 'Source de chaque prix : devis, base ou ratio', 'Provision, frais généraux, marge, séparés', 'Ratios de contrôle', 'Hypothèses et exclusions'],
+  ['Travail et essais oubliés', 'Marge calculée en multipliant', 'Aucune trace de l’origine des prix']],
+ ['ro', 'Matrice des risques et opportunités', 'Offre', 'Savoir combien mettre de côté, et quoi faire pour réduire cette somme.', 'Étude, chiffrage, contrat, retour des projets passés',
+  ['Cause, événement, conséquence', 'Probabilité et montant', 'Action, coût de l’action, responsable, date', 'Provision avant et après action', 'Opportunités, avec leur chance réelle', 'Risques à assurer, à partager ou à refuser'],
+  ['Risques vagues', 'Liste copiée du projet précédent', 'Risque énorme noyé dans une moyenne']],
+ ['memoire', 'Mémoire technique, chapitre électricité', 'Offre', 'Gagner les points de la note technique.', 'Grille de notation, étude, planning, prix',
+  ['Un titre par sous-critère', 'L’inquiétude du client, la réponse, la preuve', 'Un schéma simple', 'Deux pannes racontées', 'Exploitation, maintenance, formation', 'Hypothèses et attentes envers le client'],
+  ['Cahier des charges recopié', 'Promesse absente du prix', 'Nom d’un autre client oublié dans le texte']]
 ].map(a => ({ id: a[0], t: a[1], ph: a[2], but: a[3], ent: a[4], cont: a[5], err: a[6] }));
 
 window.VEILLE = {
  formules: ['I = S ÷ (√3 × U)', 'P = Pn × charge ÷ rendement', 'S = √(P² + Q²)', 'Icc ≈ In ÷ ucc', 'IB ≤ Ir ≤ Iz × k', 'Lmax = 0,8 × V × Sph ÷ (ρ (1 + m) Im)', 'I = 4 + 16 × (mesure − min) ÷ étendue', 'Rang de résonance = √(Scc ÷ Qc)', 'Coût final = engagé + reste', 'Prix = coût ÷ (1 − marge)'],
  phrases: ['« Je dimensionne sur le cas dégradé, réserve comprise. »', '« Un câble passe quatre examens, et je refais le dernier avec le groupe. »', '« Je consacre autant de place aux marches dégradées qu’à la marche normale. »', '« La conformité d’abord, le coût complet ensuite. »', '« Je n’ai pas réglé cela moi-même. Voici comment je m’y prendrais. »'],
  liste: ['Deux projets prêts, avec puissance, nombre d’E/S, budget, ton rôle exact', 'Le nom et la fonction des personnes rencontrées', 'L’adresse, le trajet, une marge de trente minutes', 'Le CV et l’offre imprimés', 'Quatre questions à poser', 'Ta fourchette de salaire, et ton minimum gardé pour toi', 'Le statut de la loi Résilience (NIS 2) revérifié', 'Ta présentation en anglais dite une fois à voix haute']
+};
+// La fiche de la veille, pour le poste en phase offre
+window.VEILLE_OFFRE = {
+ formules: ['P = Pn × charge ÷ rendement', 'S = √(P² + Q²)', 'I = S ÷ (√3 × U)', 'Air (m³/h) = W ÷ (0,34 × écart de température)', 'Provision = probabilité × coût', 'Prix = (coût + provision) ÷ (1 − frais − marge)', 'Note du prix = points × moins-disant ÷ ton prix', 'Temps de retour = surcoût ÷ économie par an'],
+ phrases: ['« Je pousse l’étude jusqu’au point où elle ne change plus le prix. »', '« Je fixe les limites de prestations avant de chiffrer. »', '« Un ratio ne me donne pas le prix, il me dit si mon prix est fou. »', '« Chaque euro de provision a un nom. »', '« J’écris ce qui se passe chez le client le jour d’une panne, et je le prouve. »']
 };
