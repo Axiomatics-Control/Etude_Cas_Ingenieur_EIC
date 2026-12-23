@@ -33,7 +33,7 @@ L’application marche ensuite sans connexion.
 
 ## Mises à jour
 
-L’application vérifie s’il existe une nouvelle version à l’ouverture, au retour au premier plan et toutes les 30 minutes. Un bandeau présente les nouveautés ; « Mettre à jour » installe la version et recharge la page. La progression est conservée. L’historique se trouve en touchant le numéro de version, en haut à droite.
+L’application vérifie s’il existe une nouvelle version à l’ouverture, au retour au premier plan et toutes les 30 minutes. Elle s’installe toute seule : la page se recharge à l’ouverture, en changeant d’écran, ou quand l’application passe en arrière-plan, jamais pendant un exercice, un examen ou un entretien. Une fenêtre présente ensuite les nouveautés. Un bouton « Mettre à jour » apparaît seulement si l’installation automatique échoue. La progression est conservée. L’historique se trouve en touchant le numéro de version, en haut à droite.
 
 ## Claude dans l’application
 

@@ -1,12 +1,7 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "date": "23 décembre 2026",
   "notes": [
-    "Deux postes au choix : projet, offre, ou les deux. Un tronc commun, puis les étapes de chacun.",
-    "Poste offre : 17 nouvelles leçons, du cahier des charges au mémoire technique, avec le chiffrage et les risques.",
-    "Cinq nouveaux simulateurs, dont « Ouvre les enveloppes » : compose ton offre et affronte trois concurrents.",
-    "16 nouvelles questions d’entretien, et un entretien blanc pour chaque poste.",
-    "Le cas de Belcourt devient l’épreuve finale du poste offre.",
-    "Corrigé : l’examen blanc pouvait rester bloqué à la fin."
+    "L’appli se met à jour toute seule. Tu n’as plus rien à toucher."
   ]
 }
